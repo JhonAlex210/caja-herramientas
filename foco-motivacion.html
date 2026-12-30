@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Foco y Motivación — Sistema Fricción Cero</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --accent-border: #99f6e4;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-light: #172554;
+      --primary-border: #1e3a8a;
+      --accent: #2dd4bf;
+      --accent-light: #134e4a;
+      --accent-border: #115e59;
+      --warn: #fbbf24;
+      --warn-light: #451a03;
+      --warn-border: #78350f;
+      --danger: #f87171;
+      --danger-light: #450a0a;
+      --danger-border: #7f1d1d;
+      --success: #4ade80;
+      --success-light: #052e16;
+      --success-border: #14532d;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #0f172a;
+    }
+
+    .nav-bar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-link.sos-pill {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .nav-link.sos-pill:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .theme-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2rem 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.94;
+      max-width: 760px;
+    }
+
+    .hero-quote {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(255, 255, 255, 0.14);
+      border-left: 4px solid #fde68a;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Section styling */
+    section {
+      scroll-margin-top: 155px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      letter-spacing: -0.015em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* SOS Card */
+    .sos-card {
+      background: var(--surface);
+      border: 2px solid var(--danger-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .sos-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .sos-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .sos-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .checklist li:hover {
+      border-color: var(--primary);
+    }
+
+    .checklist li.done {
+      background: var(--success-light);
+      border-color: var(--success-border);
+      opacity: 0.85;
+    }
+
+    .checklist li.done .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Timer Box */
+    .timer-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .timer-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .timer-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Timeline / Mechanism */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 760px) {
+      .phase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phase-box {
+      padding: 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .phase-box.p1 {
+      border-top: 4px solid #16a34a;
+    }
+
+    .phase-box.p2 {
+      border-top: 4px solid #d97706;
+    }
+
+    .phase-box.p3 {
+      border-top: 4px solid #dc2626;
+    }
+
+    .phase-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .phase-box.p1 .phase-tag { color: var(--success); }
+    .phase-box.p2 .phase-tag { color: var(--warn); }
+    .phase-box.p3 .phase-tag { color: var(--danger); }
+
+    .phase-box h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .phase-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .callout {
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+    }
+
+    .callout.warn {
+      background: var(--warn-light);
+      border-left-color: var(--warn);
+    }
+
+    .callout.accent {
+      background: var(--accent-light);
+      border-left-color: var(--accent);
+    }
+
+    /* Tools Grid */
+    .tools-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 540px) {
+      .tool-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .tool-num {
+      color: #0f172a;
+    }
+
+    .tool-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .tool-bullets {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    /* Tabs for SIL */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .tab-btn.active {
+      color: #0f172a;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bad-box {
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .good-box {
+      background: var(--success-light);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .box-label {
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .bad-box .box-label { color: var(--danger); }
+    .good-box .box-label { color: var(--success); }
+
+    /* Keep Note Mockup */
+    .keep-note {
+      background: #fff9db;
+      color: #1f2937;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      position: relative;
+      margin: 1rem 0;
+    }
+
+    [data-theme="dark"] .keep-note {
+      background: #2b2615;
+      color: #fef3c7;
+      border-color: #b45309;
+    }
+
+    .keep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed rgba(180, 83, 9, 0.4);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .keep-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Two-column cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .mini-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+      color: var(--primary);
+    }
+
+    .mini-card p, .mini-card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Journal Questions */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 740px) {
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .journal-q {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .journal-q .q-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .journal-q h4 {
+      font-size: 1rem;
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    .journal-q p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* Diagnostic template box */
+    .diag-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      header, .theme-btn, .copy-btn, .timer-box { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .tool-card, .sos-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>⚡ Manual de Foco y Motivación</span>
+        <span class="brand-badge">Fricción Cero</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">🌙 Modo oscuro</button>
+    </div>
+    <nav class="nav-bar" aria-label="Navegación rápida">
+      <a class="nav-link sos-pill" href="#sos">🚨 SOS Mente en Blanco</a>
+      <a class="nav-link" href="#dia3">🧠 El Bajón del Día 3</a>
+      <a class="nav-link" href="#herramientas">🛠️ 5 Herramientas</a>
+      <a class="nav-link" href="#sil">⚙️ Ejemplo SIL</a>
+      <a class="nav-link" href="#keep">📌 Sistema Keep</a>
+      <a class="nav-link" href="#multiproyecto">🔀 Varios Proyectos</a>
+      <a class="nav-link" href="#diario">📓 Diario 3 Min</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Cómo vencer el bajón del Día 3 y destrabarte en 5 minutos</h1>
+      <p>Tu guía rápida de consulta para cuando la motivación inicial se evapora, aparecen los contratiempos o te sientas frente a la computadora con la mente en blanco.</p>
+      <div class="hero-quote">
+        💡 Principio clave: La motivación sirve para despegar, pero los proyectos se terminan con sistemas pequeños que te cargan en los días grises.
+      </div>
+    </div>
+
+    <!-- 1. SOS PROTOCOLO DE EMERGENCIA -->
+    <section id="sos">
+      <div class="sos-card">
+        <div class="sos-top">
+          <div>
+            <span class="sos-badge">🚨 Protocolo de Emergencia</span>
+            <h2>¿Te sentaste frente a la pantalla y tienes la mente en blanco?</h2>
+            <p style="color: var(--text-muted); font-size: 0.93rem;">No pienses en todo el proyecto ni en el tiempo perdido. Marca estos 4 pasos en orden y arranca el temporizador.</p>
+          </div>
+          <button class="btn btn-outline" id="resetChecklist" type="button">↺ Reiniciar pasos</button>
+        </div>
+
+        <div class="sos-grid">
+          <ul class="checklist" id="sosChecklist">
+            <li>
+              <input type="checkbox" id="c1" />
+              <label for="c1" class="check-text"><strong>1. Activa Modo GPS:</strong> Borra la culpa por los días o minutos perdidos. El GPS nunca regaña; solo recalcula desde donde estás parado <em>hoy</em>.</label>
+            </li>
+            <li>
+              <input type="checkbox" id="c2" />
+              <label for="c2" class="check-text"><strong>2. Ponte un solo sombrero:</strong> Elige un único frente para este bloque (ej. solo código, solo piso o solo cotizar). Cualquier pendiente de otro frente va a tu bandeja de entrada.</label>
+            </li>
+            <li>
+              <input type="checkbox" id="c3" />
+              <label for="c3" class="check-text"><strong>3. Lee tu "PARA QUÉ" (15 segundos):</strong> Abre tu nota fija en Google Keep y reconecta brevemente con el sentido real del proyecto.</label>
+            </li>
+            <li>
+              <input type="checkbox" id="c4" />
+              <label for="c4" class="check-text"><strong>4. Ejecuta solo tu "PASO 5 MIN":</strong> Actúa como un robot en esa única micro-acción tonta. Si llevas más de 10 minutos atorado en un fallo, suelta el mouse y haz un volcado en papel.</label>
+            </li>
+          </ul>
+
+          <div class="timer-box">
+            <div class="timer-label">Disparador de Arranque</div>
+            <div class="timer-display" id="timerDisplay">05:00</div>
+            <div class="timer-desc">Tu único compromiso es ejecutar el <strong>PASO 5 MIN</strong> hasta que llegue a cero. Una vez en movimiento, el bloqueo desaparece.</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="startTimer" type="button">▶ Arrancar 5 min</button>
+              <button class="btn btn-outline" id="pauseTimer" type="button">⏸ Pausar</button>
+              <button class="btn btn-outline" id="resetTimer" type="button">↺ 05:00</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. POR QUÉ OCURRE EL BAJÓN DEL DÍA 3 -->
+    <section id="dia3">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <h2>¿Por qué te pasa esto al tercer día?</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted);">Lo que experimentas no es falta de disciplina ni un retroceso: es un fenómeno predecible llamado <strong>el choque entre la dopamina de la novedad y el valle de la fricción</strong>.</p>
+
+        <div class="phase-grid">
+          <div class="phase-box p1">
+            <span class="phase-tag">Días 1 y 2</span>
+            <h3>Combustible gratis</h3>
+            <p>La idea es nueva, el mapa mental está limpio y todavía no aparecen los problemas reales. Avanzas con energía alta gracias a la dopamina de la novedad.</p>
+          </div>
+          <div class="phase-box p2">
+            <span class="phase-tag">Día 3 en adelante</span>
+            <h3>El valle de la fricción</h3>
+            <p>La novedad se evapora y surgen los primeros contratiempos. Tu cerebro calcula: <em>«la recompensa final está muy lejos y el esfuerzo de hoy pesa mucho»</em>.</p>
+          </div>
+          <div class="phase-box p3">
+            <span class="phase-tag">El bloqueo</span>
+            <h3>Respuesta de congelamiento (Freeze)</h3>
+            <p>Al pensar <em>«ya me demoré demasiado por distraerme»</em>, tu cerebro evita la incomodidad emocional paralizándote. Aunque tengas bookmarks, sientes un muro invisible y mente en blanco.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>El verdadero salto de nivel:</strong> Notar tus caídas en horas (y no después de días) ya es una ventaja enorme. El siguiente nivel llega cuando <strong>dejas de esperar que el día 3 se sienta tan ligero como el día 1</strong> y te apoyas en herramientas diseñadas para la fricción.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LAS 5 HERRAMIENTAS MAESTRAS -->
+    <section id="herramientas">
+      <div class="section-header">
+        <div class="section-icon">🛠️</div>
+        <h2>Las 5 herramientas para dominar el Día 3 en adelante</h2>
+      </div>
+
+      <div class="tools-list">
+        <article class="tool-card">
+          <div class="tool-num">1</div>
+          <div class="tool-body">
+            <h3>Tarjeta de Propósito (Recordar el «para qué»)</h3>
+            <p>El cerebro olvida la finalidad en cuanto se sumerge en detalles técnicos. Antes de empezar un proyecto, escribe <strong>3 líneas breves</strong> y léelas durante 15 segundos antes de tocar el teclado cuando sientas apatía:</p>
+            <ul class="tool-bullets">
+              <li><strong>¿Qué problema real resuelve?</strong></li>
+              <li><strong>¿Cómo se ve terminado?</strong></li>
+              <li><strong>¿Qué beneficio concreto te da a ti acabarlo?</strong></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-num">2</div>
+          <div class="tool-body">
+            <h3>Cortes Verticales de 48 horas (Progreso real y cercano)</h3>
+            <p>Si la meta final está a semanas de distancia, la motivación muere por inanición. Divide el proyecto en <strong>pequeñas versiones funcionales que puedas cerrar cada 2 días</strong>.</p>
+            <ul class="tool-bullets">
+              <li>Debe ser algo tangible que puedas probar, ver funcionar o tachar por completo.</li>
+              <li>Inyecta <strong>dopamina de progreso real</strong> justo cuando se agota la dopamina de la novedad.</li>
+              <li><strong>Regla de oro — Justo a tiempo:</strong> Prohibido planear los próximos 10 cortes de una sola vez. Cada dos días pregúntate: <em>«¿Qué es lo más chico que puedo dejar funcionando o cerrado de principio a fin en las próximas 48 horas?»</em>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-num">3</div>
+          <div class="tool-body">
+            <h3>Disparador Mecánico (Evoluciona tus bookmarks)</h3>
+            <p>Un bookmark tradicional (<em>«seguir con el módulo X»</em>) todavía le exige a tu cerebro tomar decisiones al día siguiente, y con la mente bloqueada cualquier decisión parece una montaña.</p>
+            <ul class="tool-bullets">
+              <li>Al terminar cada sesión, deja escrita <strong>una sola micro-acción tonta y sin ambigüedad</strong> (archivo exacto, línea, correo o medición).</li>
+              <li>Al sentarte al día siguiente, prohíbete pensar en el proyecto entero: ejecuta esa orden mecánica durante 5 minutos como un robot.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-num">4</div>
+          <div class="tool-body">
+            <h3>Volcado de Diagnóstico en Papel (Regla de los 10 minutos)</h3>
+            <p>Asume desde el día 1 que <strong>el 30% de cualquier proyecto consiste en resolver contratiempos</strong>; cuando los esperas como parte del plan y no como un error tuyo, pierden su poder para desmotivarte.</p>
+            <ul class="tool-bullets">
+              <li>En cuanto lleves <strong>más de 10 minutos atorado o frustrado</strong> mirando la pantalla, suelta el mouse y agarra una hoja desechable en sucio.</li>
+              <li>Anota solo 3 cosas: <strong>1) Síntoma exacto</strong>, <strong>2) Máximo 2 hipótesis</strong> y <strong>3) La prueba más pequeña (máx. 15 min)</strong> para descartar la primera.</li>
+              <li>Cuando destrabes el fallo, das vuelta a la hoja. Nunca conviertas el diagnóstico en un formato formal que te dé pereza llenar.</li>
+            </ul>
+            <div class="diag-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                <strong style="font-size:0.86rem;">Plantilla rápida de diagnóstico en papel</strong>
+                <button class="copy-btn" type="button" onclick="copyText('tplDiag', 'Plantilla de diagnóstico copiada')">📋 Copiar</button>
+              </div>
+              <pre id="tplDiag" style="white-space:pre-wrap; font-family: ui-monospace, monospace; font-size:0.84rem; color: var(--text-muted);">1. SÍNTOMA EXACTO: [Qué está fallando concretamente]
+2. HIPÓTESIS A: [Causa más probable]
+   HIPÓTESIS B: [Segunda causa probable]
+3. PRUEBA MÍNIMA (máx. 15 min): [Acción rápida para confirmar o descartar A]</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-num">5</div>
+          <div class="tool-body">
+            <h3>Modo GPS + Regla de «Un Solo Sombrero»</h3>
+            <p>Castigarte por el tiempo que ya pasó es una trampa de costo hundido: genera ansiedad y la ansiedad te hace procrastinar más.</p>
+            <ul class="tool-bullets">
+              <li><strong>Modo GPS:</strong> Cancela mentalmente el ritmo ideal atrasado. Pregúntate únicamente: <em>«Parado donde estoy hoy, ¿cuál es el único bloque de 45 minutos que mueve el proyecto un 1% hacia adelante?»</em>. Mídete solo por cumplir ese bloque.</li>
+              <li><strong>Un solo sombrero por sesión:</strong> Decide qué rol vas a usar hoy antes de empezar. Si estás en un frente y te acuerdas de un pendiente de otro frente, no cambies de ventana: anótalo rápido en tu bandeja de entrada y sigue en tu rol actual.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. EJEMPLO PRÁCTICO CON SIL -->
+    <section id="sil">
+      <div class="section-header">
+        <div class="section-icon">⚙️</div>
+        <h2>Ejemplo aplicado al proyecto SIL (Proyecto Híbrido)</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">SIL exige usar <strong>tres cerebros distintos</strong> (Programador de Software, Ingeniero de Piso/Sensores y Gestor Comercial/Cotizaciones). Mezclar los tres en la cabeza al mismo tiempo agota la energía y dispara el bloqueo. Así se bajan las herramientas a tierra:</p>
+
+        <div class="callout accent" style="margin-top:0; margin-bottom: 1.25rem;">
+          <strong>🎯 Tarjeta de Propósito — SIL</strong><br />
+          • <strong>Problema que resuelve:</strong> Elimina registros manuales y puntos ciegos, dando visibilidad real por hora de producción, paros, defectos y eficiencias (PTP/PTM) directo desde la línea.<br />
+          • <strong>Cómo se ve terminado:</strong> Sensores contando de forma confiable en piso, software recibiendo y graficando datos sin intervención manual y paquete técnico-económico listo para presentarse e implementarse.<br />
+          • <strong>Qué gano yo:</strong> Convertir SIL en un producto sólido, repetible y vendible fuera de una sola planta, demostrando mi capacidad de integrar software e industria.
+        </div>
+
+        <h3 style="font-size:1.05rem; margin-bottom: 0.75rem;">Selecciona un sombrero para ver su Corte de 48h y Disparador Mecánico:</h3>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="sil-sw">💻 Sombrero: Software</button>
+          <button class="tab-btn" type="button" data-tab="sil-hw">🔌 Sombrero: Sensores en Piso</button>
+          <button class="tab-btn" type="button" data-tab="sil-cot">🧾 Sombrero: Cotizaciones</button>
+          <button class="tab-btn" type="button" data-tab="sil-diag">📝 Ejemplo Volcado Diagnóstico</button>
+        </div>
+
+        <div class="tab-panel active" id="sil-sw">
+          <p><strong>Meta 48h (Corte Vertical):</strong> En lugar de <em>«hacer el módulo de conteo en tiempo real»</em>, el corte es: <strong>«Lograr que el servicio en C# haga polling por Modbus al PLC, capture 1 registro numérico y lo inserte en una tabla de prueba en SQL Server»</strong>. Si funciona, el corte está 100% ganado aunque no tenga pantalla ni reportes.</p>
+          <div class="compare-grid">
+            <div class="bad-box">
+              <span class="box-label">❌ Bookmark tradicional (bloquea)</span>
+              «Seguir con la lectura de contadores en SIL».
+            </div>
+            <div class="good-box">
+              <span class="box-label">✅ Disparador mecánico (5 min)</span>
+              «Abrir la solución de SIL, ir a la clase <code>NetworkStream</code>, poner un breakpoint en el método de lectura y correr una prueba de 10 segundos para ver qué bytes llegan».
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="sil-hw">
+          <p><strong>Meta 48h (Corte Vertical):</strong> En lugar de <em>«instalar sensores en la línea»</em>, el corte es: <strong>«Probar el sensor de fibra óptica y su amplificador con piezas reales en banco o en un punto de la línea durante 15 minutos y verificar señal estable al PLC sin falsos conteos por calor o reflejo»</strong>.</p>
+          <div class="compare-grid">
+            <div class="bad-box">
+              <span class="box-label">❌ Bookmark tradicional (bloquea)</span>
+              «Revisar señal del sensor».
+            </div>
+            <div class="good-box">
+              <span class="box-label">✅ Disparador mecánico (5 min)</span>
+              «Tomar el multímetro, bajar a revisar el voltaje de salida del amplificador en el pin X y anotar en la libreta si cambia de estado al pasar una pieza».
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="sil-cot">
+          <p><strong>Meta 48h (Corte Vertical):</strong> En lugar de <em>«cotizar todo el proyecto»</em>, el corte es: <strong>«Cerrar el listado exacto (BOM) de una sola línea (sensores, amplificadores, PLC, fuente, gabinete y cableado) y mandar 3 correos pidiendo cotización formal»</strong>.</p>
+          <div class="compare-grid">
+            <div class="bad-box">
+              <span class="box-label">❌ Bookmark tradicional (bloquea)</span>
+              «Cotizar hardware».
+            </div>
+            <div class="good-box">
+              <span class="box-label">✅ Disparador mecánico (5 min)</span>
+              «Abrir el correo, pegar los 4 números de parte del listado (sensor, fibra, PLC, gabinete) y enviar la solicitud al primer proveedor».
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="sil-diag">
+          <div class="mini-card">
+            <h4>Ejemplo real cuando aparece un contratiempo en SIL</h4>
+            <ul class="tool-bullets" style="margin-top:0.5rem;">
+              <li><strong>Síntoma exacto:</strong> El contador del software registra menos piezas que el conteo físico en la línea.</li>
+              <li><strong>Hipótesis A:</strong> Mi ciclo de lectura en C# es más lento que la cadencia de la máquina y pierde pulsos.</li>
+              <li><strong>Hipótesis B:</strong> El sensor óptico se está quedando pegado o no detecta bien por el reflejo del vidrio.</li>
+              <li><strong>Prueba más pequeña (máx. 15 min):</strong> Leer el contador interno directamente en el PLC durante 2 minutos. Si el PLC cuenta bien, el problema es mi código; si el PLC cuenta mal, el problema es físico en piso.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SISTEMA FRICCIÓN CERO EN GOOGLE KEEP -->
+    <section id="keep">
+      <div class="section-header">
+        <div class="section-icon">📌</div>
+        <h2>Administración Fricción Cero (Google Keep + OpenProject)</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted);">El fallo clásico de una mente estructurada es <strong>convertir el sistema de productividad en un proyecto pesado adicional</strong>. Si mantener tus herramientas te toma más de 2 minutos al día, tu cerebro las va a abandonar. La solución: <strong>todo tu presente vive en UNA sola nota fija en Google Keep</strong> (privada, siempre visible en tu celular y nunca mayor a 10 líneas).</p>
+
+        <div class="keep-note">
+          <div class="keep-header">
+            <span class="keep-title">📌 [Nombre del Proyecto] - Foco Actual</span>
+            <button class="copy-btn" type="button" onclick="copyText('tplKeep', 'Plantilla de Google Keep copiada')">📋 Copiar plantilla</button>
+          </div>
+          <pre id="tplKeep" style="white-space:pre-wrap; font-family:inherit;">PARA QUÉ: [Qué problema resuelve + qué gano yo al terminarlo en 1-2 líneas]
+
+SOMBRERO: [Ej. Software / Sensores / Cotizaciones]
+
+META 48H: [El único entregable cerrado para los próximos 2 días]
+
+PASO 5 MIN: [La micro-acción tonta y exacta para arrancar mañana sin pensar]</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Elemento / Herramienta</th>
+                <th>Función exacta</th>
+                <th>Frecuencia de cambio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PARA QUÉ</strong> (en Keep)</td>
+                <td>Recordar el sentido del proyecto en 15 segundos.</td>
+                <td>Fijo (no se toca).</td>
+              </tr>
+              <tr>
+                <td><strong>SOMBRERO y META 48H</strong> (en Keep)</td>
+                <td>Definir un solo rol y un entregable corto y tangible.</td>
+                <td>Se sobrescribe cada 2 días.</td>
+              </tr>
+              <tr>
+                <td><strong>PASO 5 MIN</strong> (en Keep)</td>
+                <td>Tu disparador mecánico para arrancar en frío.</td>
+                <td><strong>Se borra y sobrescribe en 30 seg</strong> al cerrar tu sesión diaria (no guarda historial).</td>
+              </tr>
+              <tr>
+                <td><strong>OpenProject</strong></td>
+                <td>Tu «bodega» para vaciar todos los pendientes y sacarlos de tu cabeza.</td>
+                <td>Entras cada 2 días, pescas 1 sola meta de 48h, la pasas a Keep y lo cierras.</td>
+              </tr>
+              <tr>
+                <td><strong>Libreta / Papel desechable</strong></td>
+                <td>Volcado de diagnóstico en sucio cuando llevas &gt;10 min atascado.</td>
+                <td>Solo ante contratiempos; das vuelta a la hoja al resolver.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Regla de oro del mantenimiento:</strong> Un sistema sencillo que usas todos los días en 30 segundos vale cien veces más que un sistema impecable que te da pereza abrir. Si sientes que algo te da flojera actualizarlo, elimínalo sin culpa.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MANEJO DE 2 O 3 PROYECTOS AL MISMO TIEMPO -->
+    <section id="multiproyecto">
+      <div class="section-header">
+        <div class="section-icon">🔀</div>
+        <h2>Cómo llevar 2 o 3 proyectos al tiempo sin quedarte en blanco</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Cuando saltas entre varios proyectos, tu enemigo principal es el <strong>residuo de atención</strong>: tu cabeza sigue medio metida en el proyecto anterior y te quedas en blanco al abrir el siguiente. Tener <strong>una nota independiente por proyecto</strong> funciona como una <em>pista de aterrizaje de 10 segundos</em> (nunca mezcles dos proyectos en la misma nota).</p>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>1. Una sola etiqueta + colores distintos</h4>
+            <p>Crea la etiqueta <strong>Foco Activo</strong> en Google Keep y asígnala únicamente a los proyectos que tocas esta semana, con un color distinto para cada uno. Así los separas de tus apuntes técnicos o notas personales.</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. Widget de «Colección de notas»</h4>
+            <p>En lugar de llenar tu pantalla con muchos widgets, usa un solo widget de <strong>Colección de notas</strong> filtrado por la etiqueta <strong>Foco Activo</strong> (opcional: deja tu proyecto prioritario aparte en un widget individual).</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. Tope estricto de 3 notas activas</h4>
+            <p>Si un proyecto termina o queda en pausa esperando a otra persona, quítale la etiqueta <strong>Foco Activo</strong> o archívalo de inmediato. Si se acumulan 6 o 7 notas, vuelve el ruido visual y mental.</p>
+          </div>
+          <div class="mini-card">
+            <h4>4. «Guardar partida» antes de brincar (20 seg)</h4>
+            <p>No esperes al final del día. Si estás en el Proyecto A y surge una emergencia del Proyecto B, dedica 20 segundos antes de cerrar todo para sobrescribir el <strong>PASO 5 MIN</strong> del Proyecto A. Así retomas en frío días después sin reconstruir todo desde cero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EL DIARIO DE 3 MINUTOS -->
+    <section id="diario">
+      <div class="section-header">
+        <div class="section-icon">📓</div>
+        <h2>Diario de Descarga Mental (3 minutos al día)</h2>
+      </div>
+      <div class="card">
+        <p style="color: var(--text-muted);">No está obsoleto: visto como ingeniería personal, es un <strong>vaciado de memoria RAM antes de cerrar el día</strong>. Te ayuda a <strong>romper bucles mentales</strong> (un problema escrito en dos renglones pierde peso emocional), <strong>detectar patrones de bloqueo rápido</strong> y <strong>entrenar a tu cerebro a ver progreso real</strong> cuando sientes que no avanzaste.</p>
+
+        <div class="journal-grid">
+          <div class="journal-q">
+            <span class="q-num">Pregunta 1</span>
+            <h4>¿Qué sí moví hoy?</h4>
+            <p>Aunque haya sido algo mínimo. Reconocer tu avance real apaga la culpa y frena el congelamiento.</p>
+          </div>
+          <div class="journal-q">
+            <span class="q-num">Pregunta 2</span>
+            <h4>¿Qué me trabó o me quitó energía?</h4>
+            <p>Descarga la frustración o el contratiempo en papel para no llevártelo dando vueltas a la cama.</p>
+          </div>
+          <div class="journal-q">
+            <span class="q-num">Pregunta 3</span>
+            <h4>¿Con qué idea o aprendizaje me quedo hoy?</h4>
+            <p>Una sola frase honesta contigo mismo sobre qué funcionó o qué ajustarás mañana.</p>
+          </div>
+        </div>
+
+        <div class="diag-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+            <strong style="font-size:0.86rem;">Plantilla diaria (3 minutos)</strong>
+            <button class="copy-btn" type="button" onclick="copyText('tplJournal', 'Plantilla de diario copiada')">📋 Copiar</button>
+          </div>
+          <pre id="tplJournal" style="white-space:pre-wrap; font-family: ui-monospace, monospace; font-size:0.84rem; color: var(--text-muted);">Fecha:
+1. ¿Qué sí moví hoy? ->
+2. ¿Qué me trabó o me quitó energía? ->
+3. ¿Con qué idea o aprendizaje me quedo hoy? -></pre>
+        </div>
+
+        <div class="callout accent">
+          <strong>Regla de fricción cero para el diario:</strong> Nada de escribir páginas enteras ni buscar escribir bonito. Si un día estás cansado y no tienes ganas de responder las tres, <strong>escribe una sola línea y listo</strong>.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Manual personal de Foco y Motivación • Funciona 100% offline • Guarda este archivo en tus favoritos o escritorio para consultarlo cuando aparezca el Día 3.
+  </footer>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    // Dark mode toggle with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('foco_theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️ Modo claro';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('foco_theme', 'light');
+        themeToggle.textContent = '🌙 Modo oscuro';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('foco_theme', 'dark');
+        themeToggle.textContent = '☀️ Modo claro';
+      }
+    });
+
+    // SOS Checklist interactivity
+    const checkboxes = document.querySelectorAll('#sosChecklist input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+      });
+    });
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+        cb.closest('li').classList.remove('done');
+      });
+    });
+
+    // 5-Minute Starter Timer
+    let totalSeconds = 300;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    document.getElementById('startTimer').addEventListener('click', () => {
+      if (timerInterval) return;
+      if (totalSeconds <= 0) totalSeconds = 300;
+      timerInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerDisplay();
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          showToast('¡Listo! Ya rompiste la inercia de los 5 minutos 🚀');
+        }
+      }, 1000);
+    });
+
+    document.getElementById('pauseTimer').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    });
+
+    document.getElementById('resetTimer').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      totalSeconds = 300;
+      updateTimerDisplay();
+    });
+
+    // Tabs for SIL examples
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+
+    // Copy helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function copyText(elementId, message) {
+      const text = document.getElementById(elementId).innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        showToast(message);
+      }
+    }
+  </script>
+</body>
+</html>

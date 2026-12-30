@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toma de Requerimientos - Jhon</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #4a235a;
+            --secondary-color: #8e44ad;
+            --accent-color: #27ae60;
+            --warning-color: #d35400;
+            --card-bg: #fff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .card.mindset { border-left-color: var(--warning-color); background-color: #fdf2e9; }
+        .card.template { border-left-color: var(--accent-color); }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        .question {
+            font-style: italic;
+            color: #555;
+            background: #f9f9f9;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border-left: 3px solid #ccc;
+            margin-top: 5px;
+        }
+
+        .box {
+            border: 1px dashed var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🗣️ Diagnóstico y Toma de Requerimientos</h1>
+            <div class="subtitle">Cómo extraer la verdad del usuario antes de programar</div>
+        </header>
+
+        <div class="card mindset">
+            <h2>🧠 La Regla de Oro: Médico, no Mesero</h2>
+            <p>El usuario siempre te va a pedir "una solución técnica" (Ej: <em>"Quiero un botón que exporte un Excel"</em>).</p>
+            <p><strong>Tu trabajo no es tomar la orden.</strong> Tu trabajo es preguntar dónde le duele para descubrir la enfermedad real (Ej: <em>"¿Para qué usas ese Excel?" -> "Para cruzar datos a mano" -> Solución real: Un cruce automático, no un Excel</em>).</p>
+        </div>
+
+        <div class="card">
+            <h2>🗺️ Las 4 Fases de la Conversación</h2>
+            
+            <h3>1. Excavar el "Por Qué" (El Problema Real)</h3>
+            <p>Ignora la tecnología los primeros 10 minutos. Entiende la operación.</p>
+            <div class="question">"No me digas cómo quieres la pantalla aún. Cuéntame, ¿qué te quita tiempo hoy? ¿Por qué es un problema?"</div>
+
+            <h3>2. Mapear Entorno y Entradas (Materia Prima)</h3>
+            <p>Descubre de dónde vienen los datos y cómo es la vida física del usuario.</p>
+            <div class="question">"¿Esta información ya vive en SAP HANA o alguien la digita? El que la digita... ¿está en una oficina o de pie en la línea de producción usando guantes?"</div>
+
+            <h3>3. Definir Salidas y el "Boceto Feo" (El Criterio de Éxito)</h3>
+            <p>Haz que el usuario se comprometa visualmente. No salgas sin un dibujo.</p>
+            <div class="question">"Toma este papel. Imagina que ya terminé el sistema. Dibújame qué columnas ves o qué gráfica te indica que tu problema está resuelto."</div>
+
+            <h3>4. Buscar Excepciones (El Lado Oscuro)</h3>
+            <p>El sistema no falla cuando todo va bien, falla en los casos raros.</p>
+            <div class="question">"¿Qué pasa si el cliente cancela? ¿Qué pasa si hay entregas parciales? ¿Se permite guardar el registro a la mitad?"</div>
+        </div>
+
+        <div class="card template">
+            <h2>📋 Plantilla de Notas (Lleva esto a la junta)</h2>
+            <p>Llena estos 6 puntos en tu libreta o OneNote durante la reunión. Si te falta uno, no puedes empezar a programar.</p>
+            
+            <div class="box">
+                <ol>
+                    <li><strong>Objetivo del Negocio (Épica):</strong> ¿Para qué sirve esto operativamente? <em>(Ej: Reducir merma de vidrio en un 10%).</em></li>
+                    <li><strong>Actores y Entorno:</strong> ¿Quién lo usa y en qué dispositivo/luz/condición física?</li>
+                    <li><strong>Inputs (Orígenes de datos):</strong> ¿Qué tablas de SAP se leen? ¿Qué datos se teclean?</li>
+                    <li><strong>Outputs (Salidas esperadas):</strong> Pantallas, reportes, alertas (Adjuntar foto del boceto).</li>
+                    <li><strong>Reglas de Negocio Críticas:</strong> <em>(Ej: "Solo el gerente puede borrar un defecto registrado").</em></li>
+                    <li><strong>Fuera de Alcance (Icebox):</strong> Lo que explícitamente acordaron NO hacer en esta primera versión.</li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

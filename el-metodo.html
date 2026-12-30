@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Desglose de Proyectos - Jhon</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #0056b3;
+            --secondary-color: #007bff;
+            --accent-color: #28a745;
+            --warning-color: #ffc107;
+            --card-bg: #fff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .card.warning {
+            border-left-color: var(--warning-color);
+            background-color: #fffdf5;
+        }
+
+        .card.success {
+            border-left-color: var(--accent-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #ccc;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            border-radius: 50%;
+            line-height: 25px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🛤️ El Método: Arquitectura y Planificación de Software</h1>
+            <div class="subtitle">Guía de supervivencia universal para estructurar cualquier aplicación</div>
+        </header>
+
+        <div class="card warning">
+            <h2>🚨 Reglas Mentales</h2>
+            <ul>
+                <li><strong>YAGNI (You Aren't Gonna Need It):</strong> Programa única y exclusivamente lo que tu boceto inicial requiere HOY.</li>
+                <li><strong>La Trampa del "Por si acaso":</strong> Si se te ocurre cruzar una tabla extra o agregar un filtro que no te pidieron, <strong>NO</strong> lo programes. Anótalo en OpenProject en la sección de "Proyectos Futuros" (Icebox) y vuelve a tu tarea.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🗺️ Fase 1: Planificación (Antes de tocar código)</h2>
+            <ol>
+                <li><strong>Entender el Monstruo:</strong> ¿Qué me pidieron en su totalidad?</li>
+                <li><strong>Boceto Visual:</strong> Dibuja en papel lo que verá el usuario.</li>
+                <li><strong>Dividir en Historias (Scrum):</strong> En OpenProject, divide el gran proyecto en entregables funcionales pequeños. <i>(Ej. Historia 1: Reporte Base. Historia 2: Detalle al hacer clic. Historia 3: Exportar).</i></li>
+                <li><strong>Aislar el Sprint:</strong> Toma <strong>SOLO la Historia 1</strong>. Ignora por completo las demás.</li>
+                <li><strong>Trazar el Mapa:</strong> Haz un Diagrama de Secuencia rápido (ver sección de herramientas) para esa historia.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Fase 2: Ejecución (Las 4 Capas del Desarrollo)</h2>
+            <p>Aplica este orden estrictamente a la Historia que estás trabajando. <strong>No avances al siguiente paso hasta terminar el anterior.</strong></p>
+            
+            <p><span class="step-number">1</span><strong>Ingeniería de Datos (Extracción)</strong> <span class="tag">SQL / BD</span></p>
+            <ul>
+                <li>Escribe y optimiza los Queries complejos (CTEs, Joins) directamente en el gestor de base de datos.</li>
+                <li>El query debe devolver <em>exactamente</em> las columnas del boceto.</li>
+            </ul>
+
+            <p><span class="step-number">2</span><strong>Cimientos (Entities y DAL)</strong> <span class="tag">Backend - Acceso</span></p>
+            <ul>
+                <li><strong>Entities:</strong> Crea las clases planas basadas en las columnas de tu Query.</li>
+                <li><strong>DAL (Data Access Layer):</strong> Crea el método, pega el Query y mapea el resultado de la base de datos a tu Entity (usando mapeo manual o Reflection).</li>
+            </ul>
+
+            <p><span class="step-number">3</span><strong>Lógica de Negocio (BLL)</strong> <span class="tag">Backend - Reglas</span></p>
+            <ul>
+                <li>Llama al DAL.</li>
+                <li>Aquí procesas la información: cálculos matemáticos, cruces de listas en memoria (LINQ) y validaciones de reglas del negocio.</li>
+            </ul>
+
+            <p><span class="step-number">4</span><strong>Frontend (UI)</strong> <span class="tag">Interfaz Visual</span></p>
+            <ul>
+                <li>Diseña la pantalla.</li>
+                <li>El código de la vista (code-behind) es "tonto". Solo llama a la BLL, recibe la lista final y se la pasa a los componentes visuales (tablas, gráficas). <strong>¡CERO LOGICA DE NEGOCIO AQUI!</strong></li>
+            </ul>
+        </div>
+
+        <div class="card success">
+            <h2>🛠️ Catálogo de Herramientas y Diagramas</h2>
+            
+            <h3>1. Gestión de Tareas (OpenProject / Scrum)</h3>
+            <ul>
+                <li><strong>Épica:</strong> El proyecto completo (Ej. "Módulo de Control de Producción").</li>
+                <li><strong>Historia de Usuario:</strong> Un entregable funcional (Ej. "Reporte base de rentabilidad").</li>
+                <li><strong>Icebox / Backlog:</strong> Tu lista de "ideas futuras" o mejoras descartadas temporalmente por YAGNI.</li>
+            </ul>
+
+            <h3>2. Diagramas de Lógica y Base de Datos (UML)</h3>
+            <ul>
+                <li><strong>Diagrama de Secuencia (El Paso a Paso):</strong> Fundamental antes de programar el backend. Muestra qué capa llama a qué capa en el tiempo.</li>
+                <li><strong>Diagrama Entidad-Relación (ER):</strong> Úsalo <em>solo</em> cuando vayas a crear tablas nuevas (Ej. para guardar comentarios de usuarios). Muestra cómo se conectan las tablas (Llaves primarias/foráneas).</li>
+            </ul>
+
+            <h3>3. Documentación General (Modelo C4 y Docs-as-Code)</h3>
+            <p>Se hace en un archivo <code>README.md</code> en la raíz del proyecto. Sirve para entender el sistema en 5 minutos.</p>
+            <ul>
+                <li><strong>Nivel 1 (Contexto):</strong> Diagrama que muestra el Usuario, el Sistema y las Bases de Datos externas.</li>
+                <li><strong>Nivel 2 (Contenedores):</strong> Lista de tus proyectos (UI, BLL, DAL) y qué hace cada uno.</li>
+                <li><strong>Diccionario de Decisiones:</strong> Lista de reglas de negocio atípicas (Ej. "Por qué se lee de INV11 y no de INV1").</li>
+            </ul>
+
+            <h3>4. Software de Diagramado Rápido</h3>
+            <ul>
+                <li><a href="https://app.diagrams.net/" target="_blank"><strong>Draw.io:</strong></a> Excelente para diagramas ER, arquitectura libre y mapas mentales.</li>
+                <li><a href="https://mermaid.live" target="_blank"><strong>Mermaid.js:</strong></a> La mejor para diagramas de secuencia mediante texto (se integra en Markdown).</li>
+            </ul>
+            
+            <p><strong>Ejemplo de código para Diagrama de Secuencia en Mermaid:</strong></p>
+            <div class="code-block">
+sequenceDiagram
+    autonumber
+    UI->>BLL: SolicitarDatos(parametros)
+    BLL->>DAL: ObtenerDatosCrudos()
+    DAL->>BaseDatos: Ejecutar SELECT
+    BaseDatos-->>DAL: Retornar Filas
+    DAL-->>BLL: Retornar List&lt;Objeto&gt;
+    BLL->>BLL: Aplicar Reglas de Negocio
+    BLL-->>UI: Retornar Lista Procesada
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

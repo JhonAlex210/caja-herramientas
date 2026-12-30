@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Proyectos Físicos y Operativos - Jhon</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --card-bg: #fff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--info-color);
+        }
+
+        .card.multidisciplinario { border-left-color: var(--info-color); }
+        .card.lineal { border-left-color: var(--warning-color); }
+        .card.quirurgico { border-left-color: var(--secondary-color); }
+        .card.tiempo { border-left-color: var(--accent-color); }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--info-color);
+            margin-bottom: 10px;
+        }
+
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 5px;
+            color: #555;
+        }
+
+        .formula-box {
+            background: #e8f6f3;
+            border: 1px solid #a2d9ce;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #117864;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th { background-color: #f8f9fa; color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🏗️ Organización Operativa y de Infraestructura</h1>
+            <div class="subtitle">Guía de estructuración, tiempos y manejo de crisis</div>
+        </header>
+
+        <!-- SECCIÓN 1: ARQUETIPOS DE PROYECTO -->
+        <div class="card multidisciplinario">
+            <h2>🏭 Tipo 1: Proyecto Multidisciplinario (Físico + Lógico)</h2>
+            <p><strong>Ejemplo:</strong> Máquina de Inspección de Vidrio.</p>
+            <p><strong>Estrategia:</strong> Estructura de Desglose de Trabajo (WBS). Se divide en "Frentes de Trabajo" que corren en paralelo.</p>
+            <p><strong>Herramienta:</strong> <span class="tag">Diagrama de Gantt</span> (Para manejar dependencias y bloqueos).</p>
+            <table>
+                <tr><th>Nivel (OpenProject)</th><th>Elemento</th><th>Regla</th></tr>
+                <tr><td>Épica</td><td>Sistema de Inspección</td><td>El contenedor principal.</td></tr>
+                <tr><td>Historia 1</td><td>Frente Hardware</td><td>Se ejecuta primero (Compras, cámaras, PC).</td></tr>
+                <tr><td>Historia 2</td><td>Frente Mecánico</td><td>Avanza en paralelo (Soportes, medidas).</td></tr>
+                <tr><td>Historia 3</td><td>Frente Software</td><td>Usa simulaciones (Mocking) si no hay hardware aún.</td></tr>
+                <tr><td>Historia 4</td><td>Integración</td><td>Solo inicia si las H1, H2 y H3 terminaron.</td></tr>
+            </table>
+        </div>
+
+        <div class="card lineal">
+            <h2>⚙️ Tipo 2: Proyecto Lineal (Infraestructura)</h2>
+            <p><strong>Ejemplo:</strong> Despliegue de Servidor para Aplicación.</p>
+            <p><strong>Estrategia:</strong> Secuencia estricta. Un error en el paso 1 destruye el paso 3. No hay frentes paralelos.</p>
+            <p><strong>Herramienta:</strong> <span class="tag">Tablero Kanban</span> o <span class="tag">Checklist</span>.</p>
+            <ul>
+                <li><strong>La Historia:</strong> Configurar Servidor de Producción.</li>
+                <li><strong>El Checklist (En orden obligatorio):</strong>
+                    <ol>
+                        <li>Capa de Red (IP, unir a dominio, Firewall).</li>
+                        <li>Dependencias (IIS, .NET Framework, Drivers HANA).</li>
+                        <li>Permisos y Carpetas (Seguridad de directorios).</li>
+                        <li>Despliegue y Cadenas de Conexión (Web.config).</li>
+                        <li>Smoke Test (Prueba de carga desde otra PC).</li>
+                    </ol>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card quirurgico">
+            <h2>🚑 Tipo 3: Modificación Quirúrgica (Riesgo Alto)</h2>
+            <p><strong>Ejemplo:</strong> Editar un SPP en Electronic File Manager (SAP B1).</p>
+            <p><strong>Estrategia:</strong> Pipeline de Despliegue Seguro. El código toma 5 minutos, pero el riesgo de romper la facturación es enorme.</p>
+            <p><strong>Herramienta:</strong> <span class="tag">Tablero Kanban (Columnas de Estados)</span>.</p>
+            <ul>
+                <li><strong>Subtarea 1 (CRÍTICA):</strong> Respaldo de la versión actual (Rollback Plan).</li>
+                <li><strong>Subtarea 2:</strong> Edición local.</li>
+                <li><strong>Subtarea 3:</strong> Despliegue EXCLUSIVO en base de pruebas (QA).</li>
+                <li><strong>Subtarea 4:</strong> Validación del documento final generado.</li>
+                <li><strong>Subtarea 5:</strong> Paso a Producción.</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 2: ESTIMACIÓN DE TIEMPOS -->
+        <div class="card tiempo">
+            <h2>⏱️ Estimación de Tiempos ("¿Para cuándo está?")</h2>
+            <p><strong>Regla 1:</strong> Nunca estimes el proyecto completo. Estima las subtareas más pequeñas y suma el total.</p>
+            <p><strong>Regla 2:</strong> Aplica la fórmula PERT (Técnica de la NASA) para absorber imprevistos sin parecer exagerado.</p>
+            
+            <div class="formula-box">
+                Tiempo Estimado = (Optimista + (4 × Realista) + Pesimista) / 6
+            </div>
+            
+            <p><em>Ejemplo:</em> Un query complejo. Optimista: 2 días. Realista: 5 días. Pesimista: 14 días (BD corrupta).</p>
+            <p><code>(2 + 20 + 14) / 6 = 36 / 6 = 6 días.</code></p>
+            <p><strong>Regla 3:</strong> Condiciona tu fecha. <em>"El esfuerzo toma 6 días netos, asumiendo que el proveedor entregue las cámaras a tiempo."</em></p>
+        </div>
+
+        <!-- SECCIÓN 3: MANEJO DE RETRASOS -->
+        <div class="card">
+            <h2>🔥 Protocolo de Manejo de Retrasos y Crisis</h2>
+            <p>Un retraso no es el problema; el problema es la SORPRESA del retraso. Si ocurre un bloqueo inesperado, usa el <strong>Triángulo de Hierro</strong>:</p>
+            
+            <ol>
+                <li><strong>Detecta temprano:</strong> Avisa en el momento que veas el humo, no cuando ya haya fuego.</li>
+                <li><strong>No des excusas, da Opciones:</strong> Obliga a la gerencia a tomar la decisión de negocio.
+                    <ul>
+                        <li><strong>Opción A (Salvar el Tiempo, Sacrificar Alcance):</strong> <em>"Te lo entrego el viernes como acordamos, pero sin el módulo de exportación a Excel."</em></li>
+                        <li><strong>Opción B (Salvar el Alcance, Sacrificar Tiempo):</strong> <em>"Si necesitas que tenga todo al 100%, la entrega se mueve al próximo miércoles."</em></li>
+                    </ul>
+                </li>
+            </ol>
+            <p>Al presentar opciones, proteges tu profesionalismo y transfieres la responsabilidad de la decisión al área de negocio.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

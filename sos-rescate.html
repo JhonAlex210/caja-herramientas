@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Enfoque y Rescate - Marco</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #4ade80;
+            --accent-red: #f87171;
+            --accent-yellow: #facc15;
+            --border-color: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .title-area h1 {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+        }
+
+        .title-area p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Botón SOS */
+        .btn-sos {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-sos:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Navegación por Pestañas */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-blue);
+            color: #0f172a;
+            border-color: var(--accent-blue);
+        }
+
+        /* Contenido de Tarjetas */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p, .card li {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .card ul {
+            padding-left: 18px;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card strong {
+            color: var(--text-main);
+        }
+
+        /* Modal SOS */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: #1e293b;
+            border: 2px solid var(--accent-red);
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .modal-card h2 {
+            color: var(--accent-red);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .modal-card .step-box {
+            background-color: #0f172a;
+            border-left: 4px solid var(--accent-yellow);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .modal-card p {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .modal-card .sub-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .btn-close {
+            background-color: var(--accent-green);
+            color: #0f172a;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 16px;
+            width: 100%;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-close:hover {
+            opacity: 0.9;
+        }
+
+        /* Etiqueta de código */
+        code {
+            background-color: #0f172a;
+            color: var(--accent-green);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="title-area">
+            <h1>⚡ Sistema de Enfoque y Rescate</h1>
+            <p>Tus herramientas para programar, operar y volver al centro sin culpa.</p>
+        </div>
+        <button class="btn-sos" onclick="toggleModal(true)">
+            🚨 ¡Me estoy desviando!
+        </button>
+    </header>
+
+    <!-- Navegación -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('arranque')">1. Arranque (Pavlov)</button>
+        <button class="tab-btn" onclick="switchTab('programacion')">2. Modo Programador</button>
+        <button class="tab-btn" onclick="switchTab('interrupciones')">3. Pausas y Desvíos</button>
+        <button class="tab-btn" onclick="switchTab('operativo')">4. Operativo y Planta</button>
+    </div>
+
+    <!-- Pestaña 1: Arranque -->
+    <div id="arranque" class="tab-content active">
+        <div class="grid">
+            <div class="card">
+                <h3>🎧 Efecto Pavlov (Audio)</h3>
+                <p>Tu cerebro aprende por asociación. Usa tu música para programar un disparador automático en tu sistema nervioso:</p>
+                <ul>
+                    <li><strong>Playlist Exclusiva:</strong> Escúchala <em>únicamente</em> para trabajar/programar. Nunca en ocio.</li>
+                    <li><strong>Minimiza YouTube:</strong> Dale *Play* y oculta la ventana al instante para evitar miniaturas trampa.</li>
+                    <li><strong>Audífonos over-ear:</strong> La presión física en tus orejas es parte del anclaje de "modo enfoque".</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🖥️ Ambiente y Olfato</h3>
+                <p>Apilamiento sensorial para calmar la alerta del cerebro y entrar a la zona de confort:</p>
+                <ul>
+                    <li><strong>Luz de Estado:</strong> Enciende tu lámpara de escritorio o LED solo al entrar en enfoque profundo.</li>
+                    <li><strong>Disparador Olfativo:</strong> Menta/eucalipto para alerta, cítricos o romero para claridad. Oler antes de empezar.</li>
+                    <li><strong>Pantalla Limpia:</strong> Cierra pestañas irrelevantes. Solo OpenProject y tu IDE visibles.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🩺 Check-in Somático</h3>
+                <p>El cuerpo avisa antes que la mente cuando entra el estrés o el miedo:</p>
+                <ul>
+                    <li><strong>¿Presión en el oído?</strong> Es señal de tensión muscular y bruxismo por ansiedad.</li>
+                    <li><strong>Afloja la mandíbula:</strong> Separa los dientes conscientemente, baja los hombros y respira.</li>
+                    <li><strong>Corta historias fantasiosas:</strong> Usa un gesto físico (tocar el escritorio, tomar agua fría) como botón de reinicio.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña 2: Modo Programador -->
+    <div id="programacion" class="tab-content">
+        <div class="grid">
+            <div class="card">
+                <h3>📝 Primero en Español (Pseudocódigo)</h3>
+                <p>Elimina el miedo a equivocarte y a la página en blanco en proyectos grandes:</p>
+                <ul>
+                    <li><strong>Cero código al inicio:</strong> Abre el archivo y escribe pasos en comentarios de texto plano.</li>
+                    <li><strong>Ejemplo:</strong> <code>// 1. Validar nulo</code> <code>// 2. Query a BD</code> <code>// 3. Retornar DTO</code></li>
+                    <li>Rellenar cada línea de comentario con código real no da miedo, se vuelve mecánico.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>⏱️ La Regla de 5 Min. y Micro-Sprints</h3>
+                <p>Para romper la parálisis y el miedo a tareas largas:</p>
+                <ul>
+                    <li><strong>El trato:</strong> "Voy a trabajar mediocremente por 5 minutos sin juzgarme. Si quiero parar, paro".</li>
+                    <li>El 90% de las veces, la inercia te mantiene trabajando después de esos 5 minutos.</li>
+                    <li><strong>Bloques de 15 min:</strong> Si hay mucha distracción, pon cronómetro de 15 minutos para una micro-tarea.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>📓 El Estacionamiento (Libreta Física)</h3>
+                <p>Para evitar el enojo y el abrumo cuando salen nuevas tareas sobre la marcha:</p>
+                <ul>
+                    <li>Ten una libreta de papel al lado del teclado.</li>
+                    <li>Si recuerdas algo o sale una tarea nueva, <strong>anótala en 3 segundos y sigue en lo tuyo</strong>.</li>
+                    <li>Al final del día, vacía las notas en tu bandeja de entrada de <strong>OpenProject</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña 3: Pausas y Desvíos -->
+    <div id="interrupciones" class="tab-content">
+        <div class="grid">
+            <div class="card">
+                <h3>🛑 Kill Switch y Bookmarks</h3>
+                <p>Cómo proteger el enfoque y regresar rápido tras una interrupción externa:</p>
+                <ul>
+                    <li><strong>Kill Switch:</strong> Si dejas de programar (baño, llamada, correo), <strong>pausa la música al segundo</strong> y quítate los audífonos.</li>
+                    <li><strong>Bookmark de Código:</strong> Antes de voltear a una interrupción, escribe qué seguía: <br><code>// ME QUEDÉ AQUÍ: falta el try-catch</code></li>
+                    <li>Esto vacía tu memoria RAM y evita la ansiedad de "perder el hilo".</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>☕ Pausas con "Contrato Físico"</h3>
+                <p>Evita que un descanso de 5 minutos se convierta en una hora:</p>
+                <ul>
+                    <li><strong>No midas por reloj:</strong> Mide la pausa por un <em>evento físico</em> (ej. "Voy por agua, saludo a alguien y en cuanto se llene mi vaso, vuelvo").</li>
+                    <li><strong>No descanses en tu silla:</strong> Aléjate de la pantalla para que el cerebro note el cambio real de contexto.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🛡️ Cero Culpa (Protección Cerebral)</h3>
+                <p>La culpa genera cortisol (estrés). El estrés hace que tu cerebro busque escapar otra vez:</p>
+                <ul>
+                    <li>Si te tardaste 45 minutos en un descanso, <strong>prohibido regañarte</strong>.</li>
+                    <li>Acepta: "Mi mente se cansó. Ya pasó".</li>
+                    <li>Abre tu bookmark, lee tu comentario y haz solo 5 minutos.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestaña 4: Operativo y Planta -->
+    <div id="operativo" class="tab-content">
+        <div class="grid">
+            <div class="card">
+                <h3>⚙️ Cron Jobs (Tareas Recurrentes)</h3>
+                <p>No confíes en tu memoria para tareas como ir a la planta o actualizar reportes:</p>
+                <ul>
+                    <li><strong>Horarios Fijos:</strong> Asigna horas innegociables en tu calendario/OpenProject (ej. 11:00 AM recorrido, 4:30 PM reportes).</li>
+                    <li><strong>Habit Stacking:</strong> "Justo después de [comer/llegar], hago mi recorrido por las máquinas".</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>✅ Checklist de "Solo Lectura"</h3>
+                <p>Para matar el miedo a "se me olvidó algo":</p>
+                <ul>
+                    <li>Tienes tu vista fija de <strong>OpenProject</strong> en tu pantalla principal.</li>
+                    <li>Confía en tu sistema: si está en el panel, se hace. Si ya lo revisaste, puedes soltar la ansiedad.</li>
+                    <li>El cerebro es un procesador (CPU), no un disco duro de almacenamiento.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🏭 Bloques por "Modo de Procesador"</h3>
+                <p>Evita el ping-pong mental entre código y planta de fabricación:</p>
+                <ul>
+                    <li><strong>Modo Abstracto:</strong> Bloques dedicados 100% a programar en escritorio.</li>
+                    <li><strong>Modo Físico:</strong> Bloque dedicado a ponerte equipo de seguridad, ir a máquinas y ver temas operativos de un solo tirón.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL SOS -->
+<div id="modalSOS" class="modal-overlay">
+    <div class="modal-card">
+        <h2>🚨 Protocolo de Rescate Rápido</h2>
+        <p>¿Te tardaste de más, te distrajiste o sientes miedo a seguir? <strong>Es normal, tu cerebro se abrumó. No es pereza.</strong></p>
+        
+        <div class="step-box">
+            <p><strong>1. Cero Culpa:</strong> Prohibido regañarte. La culpa genera estrés y el estrés te hace huir. Dite: <em>"Ok, me desvié. No pasa nada, reiniciamos ya"</em>.</p>
+        </div>
+
+        <div class="step-box">
+            <p><strong>2. Check-in Físico (10 seg):</strong> Separa los dientes (afloja mandíbula), baja los hombros, toma un trago de agua y ponte tus audífonos.</p>
+        </div>
+
+        <div class="step-box">
+            <p><strong>3. Micro-Meta Ridícula (5 min):</strong> Lee tu <code>// Bookmark</code> en el código o en tu libreta. No intentes "terminar el proyecto", solo haz la línea que sigue durante 5 minutos.</p>
+        </div>
+
+        <p class="sub-text" style="margin-top: 15px;"><em>"No necesitas motivación para empezar; necesitas empezar para que llegue la inercia."</em></p>
+
+        <button class="btn-close" onclick="toggleModal(false)">
+            ✅ Listo, vuelvo a mi silla 5 minutos
+        </button>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    function toggleModal(show) {
+        const modal = document.getElementById('modalSOS');
+        if (show) {
+            modal.classList.add('active');
+        } else {
+            modal.classList.remove('active');
+        }
+    }
+
+    // Cerrar modal al hacer clic fuera de la tarjeta
+    document.getElementById('modalSOS').addEventListener('click', function(e) {
+        if (e.target === this) {
+            toggleModal(false);
+        }
+    });
+</script>
+
+</body>
+</html>
